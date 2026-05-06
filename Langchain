@@ -1,0 +1,32 @@
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+# Load API key from .env
+load_dotenv()
+
+# Prompt Template
+system_template = (
+    "You are a professional translator. "
+    "Translate the following text into {language}:"
+)
+
+prompt_template = ChatPromptTemplate.from_messages([
+    ("system", system_template),
+    ("user", "{text}")
+])
+
+# Initialize Model
+model = ChatOpenAI(model="gpt-4o")
+
+# Create Chain
+chain = prompt_template | model | StrOutputParser()
+
+# Run Chain
+response = chain.invoke({
+    "language": "French",
+    "text": "I love building autonomous agents with LangChain!"
+})
+
+print("Translation:", response)
